@@ -1,0 +1,25 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.includes("YOUR_");
+const db=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+const loginPanel=$("loginPanel"),dashboard=$("dashboard");
+function msg(id,text,ok=false){$(id).textContent=text;$(id).className="message"+(ok?" success":"");}
+function translations(en,ps,dr){return {en,ps:ps||en,dr:dr||en};}
+function clearForm(){$("postForm").reset();$("postId").value="";$("published").checked=true;$("formHeading").textContent="Create a post";$("saveBtn").textContent="Save post";msg("formMessage","");}
+function formData(){return {kind:$("kind").value,title:translations($("titleEn").value.trim(),$("titlePs").value.trim(),$("titleDr").value.trim()),body:translations($("bodyEn").value.trim(),$("bodyPs").value.trim(),$("bodyDr").value.trim()),published:$("published").checked,published_at:$("published").checked?new Date().toISOString():null};}
+async function uploadImage(file){if(!file)return null;if(file.size>5*1024*1024)throw new Error("Image must be smaller than 5 MB.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Use JPG, PNG or WebP images.");const ext=file.name.split(".").pop().toLowerCase();const path=`${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from("hospital-images").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from("hospital-images").getPublicUrl(path).data.publicUrl;}
+async function refreshPosts(){const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false});if(error){$("postsList").innerHTML=`<p class="empty">${error.message}</p>`;return;}const news=data.filter(p=>p.kind==="news").length,ach=data.filter(p=>p.kind==="achievement").length;$("newsCount").textContent=news;$("achievementCount").textContent=ach;if(!data.length){$("postsList").innerHTML='<p class="empty">No posts yet. Create your first post using the form.</p>';return;}
+ $("postsList").innerHTML=data.map(p=>{const title=p.title?.en||p.title?.ps||"Untitled";return `<article class="post-row"><div><h3>${escapeHtml(title)}</h3><p>${p.kind==="news"?"News":"Achievement"} · ${p.published?"Published":"Draft"}</p><span class="tag">${p.published?"PUBLIC":"DRAFT"}</span></div><div class="row-actions"><button class="secondary" data-edit="${p.id}">Edit</button><button class="danger" data-delete="${p.id}">Delete</button></div></article>`}).join("");
+ document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editPost(data.find(p=>p.id===b.dataset.edit))));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deletePost(b.dataset.delete)));
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function editPost(p){$("postId").value=p.id;$("kind").value=p.kind;$("titleEn").value=p.title?.en||"";$("titlePs").value=p.title?.ps||"";$("titleDr").value=p.title?.dr||"";$("bodyEn").value=p.body?.en||"";$("bodyPs").value=p.body?.ps||"";$("bodyDr").value=p.body?.dr||"";$("published").checked=p.published;$("formHeading").textContent="Edit post";$("saveBtn").textContent="Update post";window.scrollTo({top:0,behavior:"smooth"});}
+async function deletePost(id){if(!confirm("Delete this post permanently?"))return;const {error}=await db.from("posts").delete().eq("id",id);if(error)alert(error.message);else refreshPosts();}
+async function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false;await refreshPosts();}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db){msg("loginMessage","First add your Supabase URL and anon key to config.js.");return;}msg("loginMessage","Signing in…");const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){msg("loginMessage",error.message);return;}await showDashboard();});
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();dashboard.hidden=true;loginPanel.hidden=false;});
+$("postForm").addEventListener("submit",async e=>{e.preventDefault();try{msg("formMessage","Saving…");const payload=formData();const file=$("imageFile").files[0];if(file)payload.image_url=await uploadImage(file);const id=$("postId").value;const result=id?await db.from("posts").update(payload).eq("id",id):await db.from("posts").insert(payload);if(result.error)throw result.error;msg("formMessage","Post saved successfully.",true);clearForm();await refreshPosts();}catch(err){msg("formMessage",err.message||"Unable to save post.");}});
+$("resetBtn").addEventListener("click",clearForm);$("refreshBtn").addEventListener("click",refreshPosts);
+(async()=>{if(!db){msg("loginMessage","Setup required: configure Supabase in config.js. See README.md.");return;}const {data}=await db.auth.getSession();if(data.session)await showDashboard();})();

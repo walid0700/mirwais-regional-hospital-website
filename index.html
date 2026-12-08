@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#075985">
+  <meta name="description" content="د میرویس حوزوي روغتون رسمي وېبپاڼه">
+  <title>میرویس حوزوي روغتون | Mirwais Regional Hospital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">✚</span><span><b data-i18n="hospital">میرویس حوزوي روغتون</b><small>Mirwais Regional Hospital</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home" data-i18n="navHome">کورپاڼه</a><a href="#about" data-i18n="navAbout">زموږ په اړه</a>
+      <a href="#services" data-i18n="navServices">خدمات</a><a href="#departments" data-i18n="navDepartments">څانګې</a>
+      <a href="#achievements" data-i18n="navAchievements">لاسته راوړنې</a><a href="#news" data-i18n="navNews">خبرونه</a>
+      <a href="#contact" data-i18n="navContact">اړیکه</a>
+    </nav>
+    <select id="language" class="language-select" aria-label="Select language"><option value="ps">پښتو</option><option value="dr">دری</option><option value="en">English</option></select>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="eyebrow" data-i18n="heroEyebrow">د کندهار د عامې روغتیا خدمتونه</span>
+    <h1 data-i18n="heroTitle">روغتیا، پاملرنه او هیله</h1>
+    <p data-i18n="heroText">میرویس حوزوي روغتون د ناروغانو د درملنې او روغتیايي خدمتونو د وړاندې کولو لپاره ستاسو ترڅنګ دی.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#services" data-i18n="exploreServices">زموږ خدمات وګورئ</a><a class="btn btn-light" href="#contact" data-i18n="contactUs">اړیکه ونیسئ</a></div>
+  </div>
+  <div class="hero-note"><span>24/7</span><small data-i18n="emergency">بیړني خدمات</small></div>
+</section>
+
+<section class="trust-strip"><div class="container trust-grid">
+  <div><span class="trust-icon">✚</span><b data-i18n="care">د ناروغ پاملرنه</b><small data-i18n="careSub">د ناروغ خوندیتوب او درناوی</small></div>
+  <div><span class="trust-icon">♡</span><b data-i18n="service">روغتیايي خدمتونه</b><small data-i18n="serviceSub">د بېلابېلو څانګو خدمتونه</small></div>
+  <div><span class="trust-icon">◷</span><b data-i18n="emergency">بیړني خدمات</b><small data-i18n="emergencySub">د بیړنیو ناروغانو خدمت</small></div>
+</div></section>
+
+<section class="section" id="about"><div class="container about-grid">
+  <div class="about-art"><div class="art-cross">✚</div><div class="art-caption"><b data-i18n="hospital">میرویس حوزوي روغتون</b><span>Kandahar, Afghanistan</span></div></div>
+  <div class="section-copy"><span class="eyebrow" data-i18n="aboutEyebrow">زموږ په اړه</span><h2 data-i18n="aboutTitle">د خلکو لپاره روغتیايي خدمتونه</h2>
+    <p data-i18n="aboutText">میرویس حوزوي روغتون په کندهار کې د روغتیايي خدمتونو یو مهم مرکز دی. روغتون هڅه کوي چې ناروغانو ته د مسلکي کارکوونکو او اړینو طبي خدمتونو له لارې باکیفیته پاملرنه وړاندې کړي.</p>
+    <a class="text-link" href="#departments" data-i18n="seeDepartments">زموږ څانګې وګورئ →</a>
+  </div>
+</div></section>
+
+<section class="section section-soft" id="services"><div class="container">
+  <div class="section-heading"><span class="eyebrow" data-i18n="whatWeDo">زموږ خدمتونه</span><h2 data-i18n="servicesTitle">د ناروغانو لپاره روغتیايي خدمتونه</h2><p data-i18n="servicesIntro">د روغتون د بېلابېلو څانګو له لارې روغتیايي خدمتونه وړاندې کېږي.</p></div>
+  <div class="service-grid" id="serviceGrid"></div>
+</div></section>
+
+<section class="section" id="departments"><div class="container">
+  <div class="section-heading"><span class="eyebrow" data-i18n="departmentsEyebrow">طبي څانګې</span><h2 data-i18n="departmentsTitle">زموږ تخصصي څانګې</h2></div>
+  <div class="department-grid" id="departmentGrid"></div>
+</div></section>
+
+<section class="section section-soft" id="achievements"><div class="container">
+  <div class="section-heading row-heading"><div><span class="eyebrow" data-i18n="achievementsEyebrow">پرمختګ او نوښت</span><h2 data-i18n="achievementsTitle">زموږ لاسته راوړنې</h2></div><span class="section-note" data-i18n="achievementsNote">د روغتون د پرمختګونو او فعالیتونو تازه معلومات</span></div>
+  <div class="content-grid" id="achievementList"><div class="empty-state" data-i18n="loading">Loading...</div></div>
+</div></section>
+
+<section class="section" id="news"><div class="container">
+  <div class="section-heading row-heading"><div><span class="eyebrow" data-i18n="newsEyebrow">تازه معلومات</span><h2 data-i18n="newsTitle">خبرونه او اعلانونه</h2></div><span class="section-note" data-i18n="newsNote">د روغتون وروستي خبرونه او خبرتیاوې</span></div>
+  <div class="content-grid" id="newsList"><div class="empty-state" data-i18n="loading">Loading...</div></div>
+</div></section>
+
+<section class="contact-band" id="contact"><div class="container contact-grid"><div><span class="eyebrow light-eyebrow" data-i18n="contactEyebrow">له موږ سره اړیکه</span><h2 data-i18n="contactTitle">موږ ستاسو د پوښتنو لپاره چمتو یو</h2><p data-i18n="contactText">د روغتون د اړیکو معلومات او پته دلته درج کړئ.</p></div><div class="contact-details"><p>📍 <span data-i18n="addressLabel">پته:</span> <b data-i18n="addressValue">کندهار، افغانستان</b></p><p>☎ <span data-i18n="phoneLabel">ټیلیفون:</span> <b>[د روغتون رسمي شمېره]</b></p><p>✉ <span data-i18n="emailLabel">برېښنالیک:</span> <b>[رسمي برېښنالیک]</b></p></div></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><div><b data-i18n="hospital">میرویس حوزوي روغتون</b><small>© <span id="year"></span> <span data-i18n="rights">ټول حقونه خوندي دي.</span></small></div><a href="admin.html" class="admin-link" data-i18n="adminLogin">د مدیر ننوتل</a></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>

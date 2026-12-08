@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hospital Admin | Mirwais Regional Hospital</title><link rel="stylesheet" href="admin.css"></head>
+<body><header class="admin-header"><a href="index.html" class="brand"><span class="mark">✚</span><span><b>Mirwais Regional Hospital</b><small>Content Management</small></span></a><a href="index.html" class="back">← Public website</a></header>
+<main class="admin-wrap">
+<section id="loginPanel" class="panel login-panel"><div class="login-icon">✚</div><h1>Administrator login</h1><p>Sign in with an authorized hospital account.</p><form id="loginForm"><label>Email address<input type="email" id="email" required autocomplete="username"></label><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button class="primary" type="submit">Sign in</button><div id="loginMessage" class="message"></div></form><small class="hint">The first administrator account must be created in Supabase Authentication and granted admin access using the setup guide.</small></section>
+<section id="dashboard" hidden>
+<div class="dash-top"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h1>Hospital dashboard</h1><p>Publish and manage public news and achievements.</p></div><button id="logoutBtn" class="secondary">Sign out</button></div>
+<div class="stats"><div class="stat"><span>Published news</span><b id="newsCount">0</b></div><div class="stat"><span>Achievements</span><b id="achievementCount">0</b></div></div>
+<div class="dash-grid"><section class="panel"><h2 id="formHeading">Create a post</h2><form id="postForm">
+<input type="hidden" id="postId"><label>Content type<select id="kind"><option value="news">News / Announcement</option><option value="achievement">Achievement</option></select></label>
+<div class="language-fields"><h3>English</h3><label>Title<input id="titleEn" required maxlength="180"></label><label>Content<textarea id="bodyEn" rows="4" required></textarea></label></div>
+<div class="language-fields"><h3>پښتو</h3><label>سرلیک<input id="titlePs" maxlength="180"></label><label>محتوا<textarea id="bodyPs" rows="3"></textarea></label></div>
+<div class="language-fields"><h3>دری</h3><label>عنوان<input id="titleDr" maxlength="180"></label><label>محتوا<textarea id="bodyDr" rows="3"></textarea></label></div>
+<label>Image (optional)<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="check"><input id="published" type="checkbox" checked> Publish publicly</label>
+<div class="form-actions"><button class="primary" type="submit" id="saveBtn">Save post</button><button class="secondary" type="button" id="resetBtn">Clear form</button></div><div id="formMessage" class="message"></div>
+</form></section>
+<section class="panel posts-panel"><div class="list-head"><h2>Existing posts</h2><button id="refreshBtn" class="secondary">Refresh</button></div><div id="postsList"><p class="hint">Loading posts…</p></div></section></div>
+</section>
+</main><script type="module" src="admin.js"></script></body></html>
